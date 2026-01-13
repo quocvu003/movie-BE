@@ -1,0 +1,37 @@
+import { ConfigService } from '@nestjs/config';
+export declare class TmdbService {
+    private configService;
+    private readonly api;
+    private readonly imageBaseUrl;
+    constructor(configService: ConfigService);
+    getPopularMovies(page?: number): Promise<any>;
+    getTopRatedMovies(page?: number): Promise<any>;
+    getNowPlayingMovies(page?: number): Promise<any>;
+    getUpcomingMovies(page?: number): Promise<any>;
+    getMovieDetails(id: number): Promise<any>;
+    getMovieCredits(id: number): Promise<any>;
+    getMovieVideos(id: number): Promise<any>;
+    getSimilarMovies(id: number, page?: number): Promise<any>;
+    getMovieRecommendations(id: number, page?: number): Promise<any>;
+    getPopularTv(page?: number): Promise<any>;
+    getTopRatedTv(page?: number): Promise<any>;
+    getAiringTodayTv(page?: number): Promise<any>;
+    getOnTheAirTv(page?: number): Promise<any>;
+    getTvDetails(id: number): Promise<any>;
+    getTvCredits(id: number): Promise<any>;
+    getTvVideos(id: number): Promise<any>;
+    getSimilarTv(id: number, page?: number): Promise<any>;
+    searchMulti(query: string, page?: number): Promise<any>;
+    searchMovies(query: string, page?: number): Promise<any>;
+    searchTv(query: string, page?: number): Promise<any>;
+    getTrending(mediaType?: string, timeWindow?: string, page?: number): Promise<any>;
+    getMovieGenres(): Promise<any>;
+    getTvGenres(): Promise<any>;
+    discoverMovies(params: any): Promise<any>;
+    discoverTv(params: any): Promise<any>;
+    private transformResults;
+    private transformItem;
+    private transformMovieDetails;
+    private transformTvDetails;
+    getImageUrl(path: string, size?: string): string | null;
+}
